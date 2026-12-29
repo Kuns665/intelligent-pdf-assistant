@@ -6,7 +6,7 @@ from pathlib import Path
 class VectorStore:
 
     def __init__(self):
-        db_path = Path("data/chroma")
+        db_path = Path(__file__).resolve().parents[2] / "data" / "chroma"
         db_path.mkdir(parents=True, exist_ok=True)
 
         self.client = chromadb.PersistentClient(

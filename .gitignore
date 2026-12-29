@@ -36,3 +36,9 @@ backend/mlflow/
 # Système
 .DS_Store
 Thumbs.db
+
+# Donnees ChromaDB locales
+data/chroma/
+
+# Rapports de monitoring generes
+backend/data/evaluation/rag_monitoring_report.html
