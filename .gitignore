@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Données et documents personnels
+backend/data/uploads/
+backend/data/chroma/
+backend/data/history.db
+
+# Modèles et caches
+backend/models/
+.pytest_cache/
+.cache/
+.sentence_transformers/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# MLflow
+mlruns/
+backend/mlflow/
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
