@@ -1,9 +1,10 @@
+
 from app.services.vector_store import VectorStore
 
 
-def test_add_and_search_documents():
+def test_add_and_search_documents(tmp_path):
 
-    store = VectorStore()
+    store = VectorStore(db_path=tmp_path / "chroma_test")
 
     chunks = [
         "Le commerce électronique permet de vendre des produits en ligne.",
@@ -32,8 +33,8 @@ def test_add_and_search_documents():
     assert len(results["ids"][0]) == 2
 
 
-def test_empty_search():
+def test_empty_search(tmp_path):
 
-    store = VectorStore()
+    store = VectorStore(db_path=tmp_path / "chroma_empty")
 
-    assert store.search([0.1, 0.2, 0.3]) is not None
+    assert store.search([0.1, 0.2, 0.3]) == []

@@ -5,8 +5,16 @@ from pathlib import Path
 
 class VectorStore:
 
-    def __init__(self):
-        db_path = Path(__file__).resolve().parents[2] / "data" / "chroma"
+    def __init__(self, db_path=None):
+
+        if db_path is None:
+            db_path = (
+                Path(__file__).resolve().parents[2]
+                / "data"
+                / "chroma"
+            )
+
+        db_path = Path(db_path)
         db_path.mkdir(parents=True, exist_ok=True)
 
         self.client = chromadb.PersistentClient(
@@ -18,7 +26,13 @@ class VectorStore:
             metadata={"hnsw:space": "cosine"}
         )
 
-    def add_documents(self, chunks, embeddings, document_name, metadatas=None):
+    def add_documents(
+        self,
+        chunks,
+        embeddings,
+        document_name,
+        metadatas=None
+    ):
 
         if len(chunks) != len(embeddings):
             raise ValueError(
@@ -56,7 +70,10 @@ class VectorStore:
 
         results = self.collection.query(
             query_embeddings=[query_embedding],
-            n_results=min(n_results, self.collection.count())
+            n_results=min(
+                n_results,
+                self.collection.count()
+            )
         )
 
         return results
